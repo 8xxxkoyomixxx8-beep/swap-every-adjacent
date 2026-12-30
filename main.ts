@@ -5,21 +5,21 @@ const outputDirectory = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 const inputName = readdirSync(inputDirectory).find((name) => name.endsWith(".in"));
 const text = readFileSync(inputDirectory + "/" + inputName, "utf8");
 
-let result = "";
+const parts = [];
 let held = null;
 for (const character of text) {
   if (character === "\n") {
     if (held !== null) {
-      result += held;
+      parts.push(held);
       held = null;
     }
-    result += "\n";
+    parts.push("\n");
   } else if (held === null) {
     held = character;
   } else {
-    result += character + held;
+    parts.push(character + held);
     held = null;
   }
 }
 
-writeFileSync(outputDirectory + "/" + inputName.replace(/\.in$/, ".out"), result);
+writeFileSync(outputDirectory + "/" + inputName.replace(/\.in$/, ".out"), parts.join(""));
